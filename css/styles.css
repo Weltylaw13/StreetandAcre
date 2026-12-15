@@ -193,8 +193,6 @@ h3 {
 
 /* ---------- Hero ---------- */
 .hero {
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   background: var(--ivory);
@@ -208,8 +206,8 @@ h3 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: clamp(64px, 10vh, 120px);
-  padding-bottom: clamp(48px, 8vh, 96px);
+  padding-top: clamp(48px, 8vh, 96px);
+  padding-bottom: clamp(40px, 6vh, 72px);
 }
 
 .wordmark {
@@ -239,7 +237,7 @@ h3 {
   width: 72px;
   height: 1px;
   background: var(--rust);
-  margin: 2.8rem 0 2.4rem;
+  margin: 2.2rem 0 1.9rem;
 }
 
 .hero-tagline {
@@ -379,50 +377,78 @@ h3 {
   margin-top: 0.85rem;
 }
 
-/* ---------- Row & Acre feature ---------- */
-.row-acre {
-  background: url('../images/row-and-acre-vineyard.jpg') center / cover no-repeat;
+/* ---------- Experience (photo band) ---------- */
+.experience {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
   color: var(--ivory);
 }
-.row-acre-overlay {
-  background: linear-gradient(180deg, rgba(31,35,38,0.66) 0%, rgba(31,35,38,0.8) 100%);
-  padding: clamp(110px, 15vw, 190px) 0;
+.experience-overlay { position: relative; padding: clamp(96px, 12vw, 160px) 0; }
+/* Oversized S/A monogram as a faint watermark */
+.exp-watermark {
+  position: absolute;
+  right: -4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.06;
+  pointer-events: none;
 }
-.row-acre-inner {
-  display: flex;
-  flex-direction: column;
+.exp-watermark .monogram { font-size: clamp(260px, 34vw, 480px); color: var(--ivory); }
+.exp-watermark .mono-slash { background: var(--rust-light); }
+.exp-head { text-align: center; }
+.exp-kicker {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-}
-.sub-lockup { display: flex; flex-direction: column; align-items: center; }
-.sub-name {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.2rem, 5.4vw, 4.2rem);
-  letter-spacing: 0.2em;
-  padding-left: 0.2em;
-  line-height: 1;
-  color: var(--ivory);
-  white-space: nowrap;
-}
-.sub-name .amp { color: var(--rust-light); }
-.sub-by {
-  font-weight: 500;
-  font-size: clamp(0.64rem, 1vw, 0.78rem);
+  gap: 18px;
+  font-size: 0.72rem;
   letter-spacing: 0.44em;
   padding-left: 0.44em;
   text-transform: uppercase;
-  margin-top: 1.2rem;
+  color: var(--rust-light);
+  margin-bottom: 1.6rem;
 }
-.row-acre-text {
+.exp-kicker::before, .exp-kicker::after {
+  content: "";
+  width: 40px; height: 1px;
+  background: var(--rust-light);
+}
+.exp-head h2 { color: var(--ivory); margin: 0 auto; max-width: 20ch; }
+
+.exp-list {
+  list-style: none;
+  margin: clamp(56px, 7vw, 88px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(244, 239, 230, 0.28);
+}
+.exp-item {
+  padding: 2.2rem clamp(20px, 3vw, 44px) 0.4rem;
+  border-left: 1px solid rgba(244, 239, 230, 0.16);
+}
+.exp-item:first-child { border-left: 0; padding-left: 0; }
+.exp-item:last-child { padding-right: 0; }
+.exp-num {
+  display: block;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-  line-height: 1.5;
-  max-width: 34em;
-  margin: 2.4rem 0 2.6rem;
-  color: rgba(244, 239, 230, 0.92);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--rust-light);
+  margin-bottom: 1.4rem;
 }
+.exp-item h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  line-height: 1.18;
+  color: var(--ivory);
+  margin-bottom: 0.9rem;
+}
+.exp-item p { margin: 0; font-size: 0.97rem; color: rgba(244, 239, 230, 0.8); }
 
 /* ---------- Markets ---------- */
 .market-list {
@@ -437,6 +463,7 @@ h3 {
 }
 .market:nth-child(odd) { border-right: 1px solid var(--line); }
 .market:nth-child(even) { padding-left: 2rem; padding-right: 0; }
+.market-wide { grid-column: 1 / -1; border-right: 0 !important; padding-left: 0 !important; }
 .market h3 { margin-bottom: 0.5rem; }
 .market p { margin: 0; font-size: 0.96rem; color: var(--slate); }
 
@@ -455,30 +482,42 @@ h3 {
   max-width: 60ch;
 }
 
-/* S/A monogram (Concept 3) */
+/* S/A monogram (Concept 3) — the primary logo.
+   Scales with font-size: set font-size on .monogram to resize it. */
 .monogram {
   position: relative;
-  width: 150px;
-  height: 160px;
-  margin-top: 56px;
+  display: inline-block;
+  flex: none;
+  font-size: 104px;
+  width: 1.44em;
+  height: 1.54em;
   font-family: var(--serif);
   font-weight: 500;
-  color: var(--ivory);
+  color: var(--ink);
   line-height: 1;
 }
-.mono-s, .mono-a { position: absolute; font-size: 104px; }
-.mono-s { left: 4px; top: 0; }
+.mono-s, .mono-a { position: absolute; font-size: 1em; }
+.mono-s { left: 0.04em; top: 0; }
 .mono-a { right: 0; bottom: 0; }
 .mono-slash {
   position: absolute;
   left: 50%;
-  top: 6px;
-  width: 1.5px;
-  height: 150px;
-  background: var(--rust-light);
+  top: 0.06em;
+  width: max(1px, 0.0145em);
+  height: 1.44em;
+  background: var(--rust);
   transform: translateX(-50%) rotate(26deg);
   transform-origin: center;
 }
+.about .monogram { margin-top: 56px; color: var(--ivory); }
+.about .mono-slash { background: var(--rust-light); }
+
+/* Logo lockups */
+.brand { display: inline-flex; align-items: center; gap: 14px; }
+.brand .monogram { font-size: 22px; }
+.hero .monogram { font-size: clamp(54px, 6vw, 76px); margin-bottom: clamp(22px, 3vh, 34px); }
+.footer-lockup { display: flex; align-items: center; gap: 18px; }
+.footer-lockup .monogram { font-size: 28px; }
 
 /* ---------- Contact ---------- */
 .contact-details {
@@ -533,7 +572,11 @@ section[id] { scroll-margin-top: var(--header-h); }
 @media (max-width: 1000px) {
   .split { grid-template-columns: 1fr; gap: 28px; }
   .split-label { flex-direction: row; align-items: baseline; gap: 16px; }
-  .monogram { display: none; }
+  .about .monogram { display: none; }
+  .exp-list { grid-template-columns: 1fr; }
+  .exp-item, .exp-item:first-child { border-left: 0; padding: 1.8rem 0; border-bottom: 1px solid rgba(244, 239, 230, 0.16); display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
+  .exp-item:last-child { border-bottom: 0; }
+  .exp-num { grid-row: span 2; font-size: 2.1rem; margin: 0; }
   .pillars { grid-template-columns: 1fr; gap: 32px; }
   .hero-foot { grid-template-columns: 1fr; gap: 20px; text-align: center; justify-items: center; }
   .hero-place { text-align: center; }
@@ -561,7 +604,14 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .brand { font-size: 1rem; letter-spacing: 0.24em; }
+  .brand { font-size: 0.92rem; letter-spacing: 0.22em; gap: 10px; }
+  .brand .monogram { font-size: 19px; }
+  .hero-inner { padding-top: 36px; padding-bottom: 28px; }
+  .hero .monogram { font-size: 46px; margin-bottom: 18px; }
+  .wordmark-sub { margin-top: 1.2rem; }
+  .rule { margin: 1.5rem 0 1.3rem; }
+  .hero-foot { padding-top: 22px; padding-bottom: 28px; gap: 16px; }
+  .hero-lede { font-size: 0.94rem; }
   /* Stacked wordmark variation on small screens */
   .wm-line { display: block; }
   .wordmark { font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1.08; }
@@ -571,8 +621,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   .market-list { grid-template-columns: 1fr; }
   .market, .market:nth-child(even) { padding: 1.4rem 0; border-right: 0; }
   .market:nth-child(odd) { border-right: 0; }
-  .sub-name { font-size: clamp(1.8rem, 9vw, 2.6rem); letter-spacing: 0.14em; padding-left: 0.14em; }
-  .hero-actions { flex-direction: column; width: 100%; gap: 20px; white-space: normal; }
+  .hero-actions { flex-direction: column; width: 100%; gap: 16px; white-space: normal; }
   .hero-actions .btn { width: 100%; text-align: center; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }

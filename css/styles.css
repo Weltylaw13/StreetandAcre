@@ -514,7 +514,8 @@ h3 {
 
 /* Logo lockups */
 .brand { display: inline-flex; align-items: center; gap: 14px; }
-.brand .monogram { font-size: 22px; }
+.brand .monogram { font-size: 22px; width: 1.9em; }
+.brand .mono-slash { left: 41%; }
 .hero .monogram { font-size: clamp(54px, 6vw, 76px); margin-bottom: clamp(22px, 3vh, 34px); }
 .footer-lockup { display: flex; align-items: center; gap: 18px; }
 .footer-lockup .monogram { font-size: 28px; }

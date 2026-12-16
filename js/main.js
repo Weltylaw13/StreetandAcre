@@ -69,3 +69,18 @@
     if (e.key === 'ArrowRight') show(current + 1);
   });
 })();
+
+
+/* Analytics: count clicks on phone, email and tour links as Plausible events.
+   Event names must also be added as goals in the Plausible dashboard. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || typeof window.plausible !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    var name = a.getAttribute('data-track') ||
+      (href.indexOf('tel:') === 0 ? 'Phone Click' :
+       href.indexOf('mailto:') === 0 ? 'Email Click' : null);
+    if (name) window.plausible(name, { props: { page: location.pathname } });
+  });
+})();

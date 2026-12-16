@@ -1,0 +1,25 @@
+456 HEALDSBURG AVE LISTING: FILES FOR GITHUB
+=============================================
+
+This folder mirrors the website's layout. Upload each file to the SAME
+location in the GitHub repository (replace the existing file where one exists).
+
+CHANGED FILES (replace the existing ones):
+  index.html                 Homepage: new "Current Listings" section and "Listings" menu link
+  css/styles.css             Styles for the listing card and listing page
+  js/main.js                 Adds the full-screen photo viewer
+
+NEW FILES (create the folders on GitHub as you upload):
+  listings/456-healdsburg-ave/index.html
+  listings/456-healdsburg-ave/images/01-concept.jpg
+  listings/456-healdsburg-ave/images/02-existing.jpg
+  listings/456-healdsburg-ave/images/03-site-diagram.jpg
+
+Tip: on GitHub, "Add file > Upload files" and drag in the whole "listings"
+folder; GitHub keeps the folder structure.
+
+Once live, the listing's web address (use it for the QR code) is:
+  https://www.streetandacre.com/listings/456-healdsburg-ave/
+
+Upload all of the files together: the homepage links to the listing page and
+relies on the new styles.

@@ -27,3 +27,45 @@
   var el = document.getElementById('year');
   if (el) el.textContent = new Date().getFullYear();
 })();
+
+// Listing photo gallery: click a photo to view it full-screen
+(function () {
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.lp-gallery a[href$=".jpg"], .lp-gallery a[href$=".jpeg"], .lp-gallery a[href$=".png"], .lp-gallery a[href$=".webp"], .lp-yield-plan a')
+  );
+  if (!links.length) return;
+
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<img alt=""><button class="lb-close" aria-label="Close">&times;</button>' +
+    '<button class="lb-prev" aria-label="Previous photo">&lsaquo;</button>' +
+    '<button class="lb-next" aria-label="Next photo">&rsaquo;</button>';
+  document.body.appendChild(box);
+  var img = box.querySelector('img');
+  var current = 0;
+
+  function show(i) {
+    current = (i + links.length) % links.length;
+    img.src = links[current].getAttribute('href');
+    var thumb = links[current].querySelector('img');
+    img.alt = thumb ? thumb.alt : '';
+    box.classList.add('open');
+  }
+  function close() { box.classList.remove('open'); }
+
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(i); });
+  });
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+})();

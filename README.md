@@ -32,7 +32,7 @@ Based on logo **Concept 3 — Clean Contemporary**: widely spaced serif capitals
 ## Before launch — placeholders to fill in (all in `index.html`)
 
 - **Email** — `info@streetandacre.com` appears in the Contact section (twice); set up that inbox or change the address
-- **Street address / phone** — commented-out spots in the Contact section
+- **Street address** — commented-out spot in the Contact section (phone 707-806-7988 is live)
 
 ## Updating
 

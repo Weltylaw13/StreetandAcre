@@ -10,7 +10,6 @@ Source files for **www.streetandacre.com**, hosted on GitHub Pages.
 | `css/styles.css` | All styling — brand colors are defined at the top |
 | `js/main.js` | Mobile menu and automatic copyright year |
 | `fonts/` | Self-hosted Cormorant Garamond and Jost fonts (SIL Open Font License — license files included) |
-| `images/row-and-acre-vineyard.jpg` | Vineyard photo (not currently used) |
 | `images/favicon.svg` | S/A browser-tab icon |
 | `images/og-image.jpg` | Preview image shown when the link is shared (texts, LinkedIn, etc.) |
 | `CNAME` | Tells GitHub Pages this site answers to `www.streetandacre.com` |
